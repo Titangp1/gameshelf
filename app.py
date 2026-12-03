@@ -68,8 +68,48 @@ def ajouter_donnees():
 
 ajouter_donnees()
 
+def lire(requete):
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute(requete)
+    datas = cursor.fetchall()
+    db.close()
+    return datas
+
 @monSite.route("/")
 def index():
     return render_template("index.html")
+
+@monSite.route("/jeux")
+def tous_les_jeux():
+    return str(lire("SELECT * FROM jeux"))
+
+@monSite.route("/jeux/titres")
+def titres():
+    return str(lire("SELECT titre FROM jeux"))
+
+@monSite.route("/jeux/titres-annees")
+def titres_annees():
+    return str(lire("SELECT titre, annee FROM jeux"))
+
+@monSite.route("/jeux/apres-2020")
+def apres_2020():
+    return str(lire("SELECT * FROM jeux WHERE annee > 2020"))
+
+@monSite.route("/jeux/rpg")
+def rpg():
+    return str(lire("SELECT * FROM jeux WHERE genre = 'RPG'"))
+
+@monSite.route("/jeux/note-90")
+def note_90():
+    return str(lire("SELECT * FROM jeux WHERE note_perso >= 90"))
+
+@monSite.route("/jeux/classement")
+def classement():
+    return str(lire("SELECT * FROM jeux ORDER BY note_perso DESC"))
+
+@monSite.route("/jeux/top-3")
+def top_3():
+    return str(lire("SELECT * FROM jeux ORDER BY note_perso DESC LIMIT 3"))
 
 monSite.run(debug=True)

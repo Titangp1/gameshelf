@@ -8,7 +8,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 <p>
 <img src="https://img.shields.io/badge/Python-Flask-1f2937?style=flat-square&logo=flask&logoColor=white" alt="Python et Flask">
 <img src="https://img.shields.io/badge/base_de_données-SQLite-1f2937?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
-<img src="https://img.shields.io/badge/exercices-1_et_2_sur_11-2f6b47?style=flat-square" alt="Exercices 1 et 2 sur 11">
+<img src="https://img.shields.io/badge/exercices-1_à_3_sur_11-2f6b47?style=flat-square" alt="Exercices 1 à 3 sur 11">
 </p>
 
 <sub>Réalisé par <b>Titan_gp1</b></sub>
@@ -22,6 +22,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 - [Lancer le projet](#lancer-le-projet)
 - [Exercice 1 · Créer la base](#exercice-1--créer-la-base)
 - [Exercice 2 · Ajouter des données](#exercice-2--ajouter-des-données)
+- [Exercice 3 · Lire, rechercher et trier](#exercice-3--lire-rechercher-et-trier)
 - [Organisation du code](#organisation-du-code)
 
 ## En bref
@@ -37,7 +38,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 |:--|:--|:--|
 | 1 | Créer la base `gameshelf` et les tables `utilisateurs` et `jeux` | Fait |
 | 2 | Ajouter des données avec `INSERT INTO` | Fait |
-| 3 | Lire, rechercher et trier (`SELECT`, `WHERE`, `ORDER BY`) | À faire |
+| 3 | Lire, rechercher et trier (`SELECT`, `WHERE`, `ORDER BY`) | Fait |
 | 4 | Recherches avancées (bonus) | À faire |
 | 5 | Modifier et supprimer (`UPDATE`, `DELETE`) | À faire |
 | 6 | Relier Flask à la base (`GET /api/jeux`) | À faire |
@@ -89,13 +90,30 @@ La fonction `ajouter_donnees()` ajoute « en dur » mon pseudo dans `utilisateur
 
 `INSERT OR IGNORE` avec un `id` fixe évite les doublons : si le jeu existe déjà, la ligne est ignorée au lieu d'être ajoutée une nouvelle fois à chaque lancement. L'exercice 6 remplacera ces données en dur par des ajouts depuis le site.
 
+## Exercice 3 · Lire, rechercher et trier
+
+Chaque requête a sa route dans `app.py`, et la page d'accueil donne un lien vers chacune. La fonction `lire()` exécute une requête et renvoie toutes les lignes trouvées (`fetchall`).
+
+| Demande | Requête SQL | Route |
+|:--|:--|:--|
+| 1. Tous les jeux | `SELECT * FROM jeux` | `/jeux` |
+| 2. Uniquement les titres | `SELECT titre FROM jeux` | `/jeux/titres` |
+| 3. Les titres et les années | `SELECT titre, annee FROM jeux` | `/jeux/titres-annees` |
+| 4. Les jeux sortis après 2020 | `SELECT * FROM jeux WHERE annee > 2020` | `/jeux/apres-2020` |
+| 5. Uniquement les RPG | `SELECT * FROM jeux WHERE genre = 'RPG'` | `/jeux/rpg` |
+| 6. Les jeux notés 90 ou plus | `SELECT * FROM jeux WHERE note_perso >= 90` | `/jeux/note-90` |
+| 7. Du mieux noté au moins bien noté | `SELECT * FROM jeux ORDER BY note_perso DESC` | `/jeux/classement` |
+| 8. Les trois jeux les mieux notés | `SELECT * FROM jeux ORDER BY note_perso DESC LIMIT 3` | `/jeux/top-3` |
+
+`WHERE` filtre les lignes, `ORDER BY ... DESC` trie de la plus grande à la plus petite valeur (`ASC` pour l'inverse), et `LIMIT 3` ne garde que les trois premières.
+
 ## Organisation du code
 
 ```text
 gameshelf/
-├── app.py               serveur Flask : création des tables, données, routes
+├── app.py               serveur Flask : création des tables, données, requêtes et routes
 ├── config.py            chemin de la base de données (classe Config)
 ├── templates/
-│   └── index.html       page d'accueil
+│   └── index.html       page d'accueil avec les liens vers les requêtes
 └── instance/            base gameshelf.sqlite (créée au lancement, non versionnée)
 ```
