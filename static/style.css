@@ -1,75 +1,19 @@
 body {
-    font-family: "Segoe UI", sans-serif;
-    background: #0d0b1a;
-    color: #ece9f7;
-    margin: 0;
-}
-
-header {
-    text-align: center;
-    padding: 50px 20px 30px;
-}
-
-header h1 {
-    font-size: 52px;
-    margin: 0;
-}
-
-header h1 span {
-    color: #a78bfa;
-}
-
-header p {
-    color: #a7a1c4;
-}
-
-main {
+    font-family: Arial, sans-serif;
     max-width: 900px;
     margin: 0 auto;
-    padding: 0 20px 40px;
-}
-
-.panneau {
-    background: #1b1630;
-    border-radius: 16px;
     padding: 20px;
-    margin-bottom: 20px;
 }
 
-h2 {
-    font-size: 20px;
-    margin-top: 0;
-}
-
-.liens a {
-    display: inline-block;
-    margin: 5px;
-    padding: 10px 16px;
-    border-radius: 20px;
-    background: #2c2350;
-    color: #ece9f7;
-    text-decoration: none;
-}
-
-.liens a:hover {
-    background: #7c3aed;
+a {
+    margin-right: 10px;
 }
 
 .carte {
     display: inline-block;
     width: 200px;
-    margin: 6px;
-    padding: 14px;
-    border-radius: 12px;
-    background: #2c2350;
-    vertical-align: top;
-}
-
-.carte h3 {
-    margin: 0 0 8px;
-}
-
-.carte p {
-    margin: 4px 0;
-    color: #c9c3e6;
+    margin: 5px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
 }
