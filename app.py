@@ -69,6 +69,26 @@ def ajouter_donnees():
 
 ajouter_donnees()
 
+def modifier_donnees():
+    db = get_db()
+    cursor = db.cursor()
+
+    cursor.execute("""
+            UPDATE jeux
+            SET note_perso = 95
+            WHERE id = 4
+        """)
+
+    cursor.execute("""
+            DELETE FROM jeux
+            WHERE id = 2
+        """)
+
+    db.commit()
+    db.close()
+
+modifier_donnees()
+
 def lire(requete):
     db = get_db()
     db.row_factory = sqlite3.Row
@@ -130,4 +150,5 @@ def entre_2010_2020():
 def par_annee():
     return jsonify(lire("SELECT * FROM jeux ORDER BY annee DESC"))
 
-monSite.run(debug=True)
+if __name__ == "__main__":
+    monSite.run(debug=True)

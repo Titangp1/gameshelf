@@ -6,9 +6,10 @@
 Une application web en Python (Flask) qui enregistre une bibliothèque de jeux vidéo dans une base de données SQLite.</p>
 
 <p>
+<a href="https://titangp1.github.io/gameshelf/"><img src="https://img.shields.io/badge/Voir_le_site-7c3aed?style=flat-square&logo=githubpages&logoColor=white" alt="Voir le site"></a>
 <img src="https://img.shields.io/badge/Python-Flask-1f2937?style=flat-square&logo=flask&logoColor=white" alt="Python et Flask">
 <img src="https://img.shields.io/badge/base_de_données-SQLite-1f2937?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
-<img src="https://img.shields.io/badge/exercices-1_à_4_sur_11-2f6b47?style=flat-square" alt="Exercices 1 à 4 sur 11">
+<img src="https://img.shields.io/badge/exercices-1_à_5_sur_11-2f6b47?style=flat-square" alt="Exercices 1 à 5 sur 11">
 </p>
 
 <sub>Réalisé par <b>Titan_gp1</b></sub>
@@ -24,7 +25,9 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 - [Exercice 2 · Ajouter des données](#exercice-2--ajouter-des-données)
 - [Exercice 3 · Lire, rechercher et trier](#exercice-3--lire-rechercher-et-trier)
 - [Exercice 4 (bonus) · Recherches avancées](#exercice-4-bonus--recherches-avancées)
+- [Exercice 5 · Modifier et supprimer](#exercice-5--modifier-et-supprimer)
 - [Comment le front, le back et la base sont reliés](#comment-le-front-le-back-et-la-base-sont-reliés)
+- [Le site en ligne (GitHub Pages)](#le-site-en-ligne-github-pages)
 - [Organisation du code](#organisation-du-code)
 
 ## En bref
@@ -32,6 +35,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 - **C'est quoi ?** Une webapp pour créer et partager sa bibliothèque de jeux vidéo : ajouter des jeux, les renseigner, les rechercher, les modifier, les supprimer et afficher son Top 5.
 - **Pourquoi une base de données ?** Une variable Python disparaît quand le programme s'arrête. Une base de données garde les jeux enregistrés sur le disque, même après la fermeture du site.
 - **Comment ?** Le serveur Flask crée lui-même la base `gameshelf` et ses tables avec le module `sqlite3` de Python : rien n'est créé à la main.
+- **Où le voir ?** En ligne sur <https://titangp1.github.io/gameshelf/> (version en lecture seule, voir [plus bas](#le-site-en-ligne-github-pages)), ou en entier en lançant le serveur sur son ordinateur.
 - **À la fin du projet**, un autre étudiant doit pouvoir récupérer l'application, la lancer et tester son fonctionnement.
 
 ## Avancement des exercices
@@ -42,7 +46,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 | 2 | Ajouter des données avec `INSERT INTO` | Fait |
 | 3 | Lire, rechercher et trier (`SELECT`, `WHERE`, `ORDER BY`) | Fait |
 | 4 | Recherches avancées (bonus) | Fait |
-| 5 | Modifier et supprimer (`UPDATE`, `DELETE`) | À faire |
+| 5 | Modifier et supprimer (`UPDATE`, `DELETE`) | Fait |
 | 6 | Relier Flask à la base (`GET /api/jeux`) | À faire |
 | 7 | Ajouter un jeu depuis le site | À faire |
 | 8 | Modifier et supprimer depuis le site | À faire |
@@ -90,7 +94,7 @@ La fonction `ajouter_donnees()` ajoute « en dur » mon pseudo dans `utilisateur
 | Baldur's Gate 3 | 2023 | RPG | 90 | En cours |
 | Portal 2 | 2011 | Réflexion | 100 | Fini |
 
-`INSERT OR IGNORE` avec un `id` fixe évite les doublons : si le jeu existe déjà, la ligne est ignorée au lieu d'être ajoutée une nouvelle fois à chaque lancement. L'exercice 6 remplacera ces données en dur par des ajouts depuis le site.
+`INSERT OR IGNORE` avec un `id` fixe évite les doublons : si le jeu existe déjà, la ligne est ignorée au lieu d'être ajoutée une nouvelle fois à chaque lancement. L'exercice 7 permettra d'ajouter des jeux directement depuis le site.
 
 ## Exercice 3 · Lire, rechercher et trier
 
@@ -122,6 +126,17 @@ Même principe que l'exercice 3 : une route par requête, avec un bouton sur la 
 
 `AND` impose que les deux conditions soient vraies en même temps, et `BETWEEN 2010 AND 2020` inclut les deux bornes. Les notes de ma base sont sur 100 : « au moins 8 » sur 10 devient donc `note_perso >= 80`, et le statut « Terminé » s'appelle `'Fini'` dans ma table.
 
+## Exercice 5 · Modifier et supprimer
+
+Les requêtes sont dans [`exercice5.sql`](exercice5.sql) (le fichier à rendre), et la fonction `modifier_donnees()` de `app.py` les exécute au lancement :
+
+```sql
+UPDATE jeux SET note_perso = 95 WHERE id = 4;   -- Baldur's Gate 3 passe de 90 à 95
+DELETE FROM jeux WHERE id = 2;                  -- Minecraft est retiré de la bibliothèque
+```
+
+**Le `WHERE` est indispensable** : sans lui, `UPDATE` modifierait la note de tous les jeux et `DELETE` viderait toute la table. On peut d'abord vérifier la condition avec un `SELECT * FROM jeux WHERE id = 4;`. Après les modifications, la bibliothèque compte quatre jeux (bouton « Tous les jeux »).
+
 ## Comment le front, le back et la base sont reliés
 
 Un clic sur un bouton de la page déclenche tout le chemin :
@@ -139,15 +154,39 @@ Tableau ◀──JSON──── jsonify(...) ◀──lignes────┘
 
 On peut aussi ouvrir une route directement dans le navigateur, par exemple <http://127.0.0.1:5000/api/jeux/top-3>, pour voir le JSON brut.
 
+## Le site en ligne (GitHub Pages)
+
+GitHub Pages n'héberge que des fichiers statiques : il ne peut pas faire tourner Python, Flask ni SQLite. Le script `exporter.py` prépare donc une version en ligne dans le dossier `docs/` :
+
+1. il copie la page et le dossier `static/` ;
+2. il appelle chaque route `/api/...` de Flask et enregistre sa réponse dans un fichier JSON (`docs/api/jeux/top-3.json`, etc.).
+
+`script.js` demande d'abord la route au serveur Flask, et s'il n'y en a pas (sur GitHub Pages), il lit le fichier JSON. Le site en ligne montre donc la bibliothèque telle qu'elle était au dernier export : on peut tout consulter, mais les ajouts et modifications depuis le site (exercices 7 et 8) ne fonctionnent qu'en local.
+
+**Mettre à jour le site en ligne** après une modification :
+
+```powershell
+python exporter.py
+git add .
+git commit -m "Mise à jour du site"
+git push
+```
+
+GitHub Pages publie le dossier `docs/` de la branche `main` (Settings › Pages).
+
 ## Organisation du code
 
 ```text
 gameshelf/
 ├── app.py               serveur Flask : création des tables, données, requêtes et routes API (JSON)
 ├── config.py            chemin de la base de données (classe Config)
+├── exercice5.sql        requêtes UPDATE et DELETE de l'exercice 5
+├── exporter.py          génère la version GitHub Pages dans docs/
 ├── templates/
 │   └── index.html       page d'accueil : boutons et tableau des résultats
 ├── static/
-│   └── script.js        appelle les routes avec fetch() et affiche les jeux
+│   ├── style.css        apparence du site
+│   └── script.js        appelle les routes avec fetch() et affiche les jeux en cartes
+├── docs/                version statique publiée sur GitHub Pages (générée par exporter.py)
 └── instance/            base gameshelf.sqlite (créée au lancement, non versionnée)
 ```
