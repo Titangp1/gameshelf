@@ -1,10 +1,11 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, jsonify
 import sqlite3
 import os
 from config import Config
 
 monSite = Flask(__name__)
-monSite.config.from_object(Config) 
+monSite.config.from_object(Config)
+monSite.json.sort_keys = False
 
 os.makedirs(os.path.dirname(monSite.config["DATABASE"]), exist_ok=True)
 
@@ -70,62 +71,63 @@ ajouter_donnees()
 
 def lire(requete):
     db = get_db()
+    db.row_factory = sqlite3.Row
     cursor = db.cursor()
     cursor.execute(requete)
     datas = cursor.fetchall()
     db.close()
-    return datas
+    return [dict(ligne) for ligne in datas]
 
 @monSite.route("/")
 def index():
     return render_template("index.html")
 
-@monSite.route("/jeux")
+@monSite.route("/api/jeux")
 def tous_les_jeux():
-    return str(lire("SELECT * FROM jeux"))
+    return jsonify(lire("SELECT * FROM jeux"))
 
-@monSite.route("/jeux/titres")
+@monSite.route("/api/jeux/titres")
 def titres():
-    return str(lire("SELECT titre FROM jeux"))
+    return jsonify(lire("SELECT titre FROM jeux"))
 
-@monSite.route("/jeux/titres-annees")
+@monSite.route("/api/jeux/titres-annees")
 def titres_annees():
-    return str(lire("SELECT titre, annee FROM jeux"))
+    return jsonify(lire("SELECT titre, annee FROM jeux"))
 
-@monSite.route("/jeux/apres-2020")
+@monSite.route("/api/jeux/apres-2020")
 def apres_2020():
-    return str(lire("SELECT * FROM jeux WHERE annee > 2020"))
+    return jsonify(lire("SELECT * FROM jeux WHERE annee > 2020"))
 
-@monSite.route("/jeux/rpg")
+@monSite.route("/api/jeux/rpg")
 def rpg():
-    return str(lire("SELECT * FROM jeux WHERE genre = 'RPG'"))
+    return jsonify(lire("SELECT * FROM jeux WHERE genre = 'RPG'"))
 
-@monSite.route("/jeux/note-90")
+@monSite.route("/api/jeux/note-90")
 def note_90():
-    return str(lire("SELECT * FROM jeux WHERE note_perso >= 90"))
+    return jsonify(lire("SELECT * FROM jeux WHERE note_perso >= 90"))
 
-@monSite.route("/jeux/classement")
+@monSite.route("/api/jeux/classement")
 def classement():
-    return str(lire("SELECT * FROM jeux ORDER BY note_perso DESC"))
+    return jsonify(lire("SELECT * FROM jeux ORDER BY note_perso DESC"))
 
-@monSite.route("/jeux/top-3")
+@monSite.route("/api/jeux/top-3")
 def top_3():
-    return str(lire("SELECT * FROM jeux ORDER BY note_perso DESC LIMIT 3"))
+    return jsonify(lire("SELECT * FROM jeux ORDER BY note_perso DESC LIMIT 3"))
 
-@monSite.route("/jeux/rpg-apres-2015")
+@monSite.route("/api/jeux/rpg-apres-2015")
 def rpg_apres_2015():
-    return str(lire("SELECT * FROM jeux WHERE genre = 'RPG' AND annee > 2015"))
+    return jsonify(lire("SELECT * FROM jeux WHERE genre = 'RPG' AND annee > 2015"))
 
-@monSite.route("/jeux/bien-notes-finis")
+@monSite.route("/api/jeux/bien-notes-finis")
 def bien_notes_finis():
-    return str(lire("SELECT * FROM jeux WHERE note_perso >= 80 AND statut = 'Fini'"))
+    return jsonify(lire("SELECT * FROM jeux WHERE note_perso >= 80 AND statut = 'Fini'"))
 
-@monSite.route("/jeux/2010-2020")
+@monSite.route("/api/jeux/2010-2020")
 def entre_2010_2020():
-    return str(lire("SELECT * FROM jeux WHERE annee BETWEEN 2010 AND 2020"))
+    return jsonify(lire("SELECT * FROM jeux WHERE annee BETWEEN 2010 AND 2020"))
 
-@monSite.route("/jeux/par-annee")
+@monSite.route("/api/jeux/par-annee")
 def par_annee():
-    return str(lire("SELECT * FROM jeux ORDER BY annee DESC"))
+    return jsonify(lire("SELECT * FROM jeux ORDER BY annee DESC"))
 
 monSite.run(debug=True)

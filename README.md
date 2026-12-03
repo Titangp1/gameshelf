@@ -24,6 +24,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 - [Exercice 2 · Ajouter des données](#exercice-2--ajouter-des-données)
 - [Exercice 3 · Lire, rechercher et trier](#exercice-3--lire-rechercher-et-trier)
 - [Exercice 4 (bonus) · Recherches avancées](#exercice-4-bonus--recherches-avancées)
+- [Comment le front, le back et la base sont reliés](#comment-le-front-le-back-et-la-base-sont-reliés)
 - [Organisation du code](#organisation-du-code)
 
 ## En bref
@@ -93,41 +94,60 @@ La fonction `ajouter_donnees()` ajoute « en dur » mon pseudo dans `utilisateur
 
 ## Exercice 3 · Lire, rechercher et trier
 
-Chaque requête a sa route dans `app.py`, et la page d'accueil donne un lien vers chacune. La fonction `lire()` exécute une requête et renvoie toutes les lignes trouvées (`fetchall`).
+Chaque requête a sa route dans `app.py`, et la page d'accueil a un bouton pour chacune (voir [Comment le front, le back et la base sont reliés](#comment-le-front-le-back-et-la-base-sont-reliés)).
 
 | Demande | Requête SQL | Route |
 |:--|:--|:--|
-| 1. Tous les jeux | `SELECT * FROM jeux` | `/jeux` |
-| 2. Uniquement les titres | `SELECT titre FROM jeux` | `/jeux/titres` |
-| 3. Les titres et les années | `SELECT titre, annee FROM jeux` | `/jeux/titres-annees` |
-| 4. Les jeux sortis après 2020 | `SELECT * FROM jeux WHERE annee > 2020` | `/jeux/apres-2020` |
-| 5. Uniquement les RPG | `SELECT * FROM jeux WHERE genre = 'RPG'` | `/jeux/rpg` |
-| 6. Les jeux notés 90 ou plus | `SELECT * FROM jeux WHERE note_perso >= 90` | `/jeux/note-90` |
-| 7. Du mieux noté au moins bien noté | `SELECT * FROM jeux ORDER BY note_perso DESC` | `/jeux/classement` |
-| 8. Les trois jeux les mieux notés | `SELECT * FROM jeux ORDER BY note_perso DESC LIMIT 3` | `/jeux/top-3` |
+| 1. Tous les jeux | `SELECT * FROM jeux` | `/api/jeux` |
+| 2. Uniquement les titres | `SELECT titre FROM jeux` | `/api/jeux/titres` |
+| 3. Les titres et les années | `SELECT titre, annee FROM jeux` | `/api/jeux/titres-annees` |
+| 4. Les jeux sortis après 2020 | `SELECT * FROM jeux WHERE annee > 2020` | `/api/jeux/apres-2020` |
+| 5. Uniquement les RPG | `SELECT * FROM jeux WHERE genre = 'RPG'` | `/api/jeux/rpg` |
+| 6. Les jeux notés 90 ou plus | `SELECT * FROM jeux WHERE note_perso >= 90` | `/api/jeux/note-90` |
+| 7. Du mieux noté au moins bien noté | `SELECT * FROM jeux ORDER BY note_perso DESC` | `/api/jeux/classement` |
+| 8. Les trois jeux les mieux notés | `SELECT * FROM jeux ORDER BY note_perso DESC LIMIT 3` | `/api/jeux/top-3` |
 
 `WHERE` filtre les lignes, `ORDER BY ... DESC` trie de la plus grande à la plus petite valeur (`ASC` pour l'inverse), et `LIMIT 3` ne garde que les trois premières.
 
 ## Exercice 4 (bonus) · Recherches avancées
 
-Même principe que l'exercice 3 : une route par requête, avec un lien sur la page d'accueil. Ces requêtes combinent plusieurs conditions.
+Même principe que l'exercice 3 : une route par requête, avec un bouton sur la page d'accueil. Ces requêtes combinent plusieurs conditions.
 
 | Demande | Requête SQL | Route |
 |:--|:--|:--|
-| 1. Les RPG sortis après 2015 | `SELECT * FROM jeux WHERE genre = 'RPG' AND annee > 2015` | `/jeux/rpg-apres-2015` |
-| 2. Notés au moins 8 et terminés | `SELECT * FROM jeux WHERE note_perso >= 80 AND statut = 'Fini'` | `/jeux/bien-notes-finis` |
-| 3. Sortis entre 2010 et 2020 | `SELECT * FROM jeux WHERE annee BETWEEN 2010 AND 2020` | `/jeux/2010-2020` |
-| 4. Du plus récent au plus ancien | `SELECT * FROM jeux ORDER BY annee DESC` | `/jeux/par-annee` |
+| 1. Les RPG sortis après 2015 | `SELECT * FROM jeux WHERE genre = 'RPG' AND annee > 2015` | `/api/jeux/rpg-apres-2015` |
+| 2. Notés au moins 8 et terminés | `SELECT * FROM jeux WHERE note_perso >= 80 AND statut = 'Fini'` | `/api/jeux/bien-notes-finis` |
+| 3. Sortis entre 2010 et 2020 | `SELECT * FROM jeux WHERE annee BETWEEN 2010 AND 2020` | `/api/jeux/2010-2020` |
+| 4. Du plus récent au plus ancien | `SELECT * FROM jeux ORDER BY annee DESC` | `/api/jeux/par-annee` |
 
 `AND` impose que les deux conditions soient vraies en même temps, et `BETWEEN 2010 AND 2020` inclut les deux bornes. Les notes de ma base sont sur 100 : « au moins 8 » sur 10 devient donc `note_perso >= 80`, et le statut « Terminé » s'appelle `'Fini'` dans ma table.
+
+## Comment le front, le back et la base sont reliés
+
+Un clic sur un bouton de la page déclenche tout le chemin :
+
+1. **Front** (`static/script.js`) : le bouton connaît sa route (`data-route="/api/jeux/top-3"`). JavaScript l'appelle avec `fetch()`.
+2. **Back** (`app.py`) : Flask reçoit la demande sur la route et appelle `lire()` avec la requête SQL.
+3. **Base** (SQLite) : `lire()` exécute la requête, récupère les lignes (`fetchall`) et les transforme en dictionnaires.
+4. **Back** : la route renvoie ces lignes en **JSON** avec `jsonify`.
+5. **Front** : JavaScript lit le JSON (`response.json()`) et construit le tableau des résultats sur la page, sans la recharger.
+
+```text
+Bouton ──fetch()──▶ Flask /api/jeux/... ──SQL──▶ gameshelf.sqlite
+Tableau ◀──JSON──── jsonify(...) ◀──lignes────┘
+```
+
+On peut aussi ouvrir une route directement dans le navigateur, par exemple <http://127.0.0.1:5000/api/jeux/top-3>, pour voir le JSON brut.
 
 ## Organisation du code
 
 ```text
 gameshelf/
-├── app.py               serveur Flask : création des tables, données, requêtes et routes
+├── app.py               serveur Flask : création des tables, données, requêtes et routes API (JSON)
 ├── config.py            chemin de la base de données (classe Config)
 ├── templates/
-│   └── index.html       page d'accueil avec les liens vers les requêtes
+│   └── index.html       page d'accueil : boutons et tableau des résultats
+├── static/
+│   └── script.js        appelle les routes avec fetch() et affiche les jeux
 └── instance/            base gameshelf.sqlite (créée au lancement, non versionnée)
 ```
