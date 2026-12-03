@@ -8,7 +8,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 <p>
 <img src="https://img.shields.io/badge/Python-Flask-1f2937?style=flat-square&logo=flask&logoColor=white" alt="Python et Flask">
 <img src="https://img.shields.io/badge/base_de_données-SQLite-1f2937?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
-<img src="https://img.shields.io/badge/exercices-1_à_3_sur_11-2f6b47?style=flat-square" alt="Exercices 1 à 3 sur 11">
+<img src="https://img.shields.io/badge/exercices-1_à_4_sur_11-2f6b47?style=flat-square" alt="Exercices 1 à 4 sur 11">
 </p>
 
 <sub>Réalisé par <b>Titan_gp1</b></sub>
@@ -23,6 +23,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 - [Exercice 1 · Créer la base](#exercice-1--créer-la-base)
 - [Exercice 2 · Ajouter des données](#exercice-2--ajouter-des-données)
 - [Exercice 3 · Lire, rechercher et trier](#exercice-3--lire-rechercher-et-trier)
+- [Exercice 4 (bonus) · Recherches avancées](#exercice-4-bonus--recherches-avancées)
 - [Organisation du code](#organisation-du-code)
 
 ## En bref
@@ -39,7 +40,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 | 1 | Créer la base `gameshelf` et les tables `utilisateurs` et `jeux` | Fait |
 | 2 | Ajouter des données avec `INSERT INTO` | Fait |
 | 3 | Lire, rechercher et trier (`SELECT`, `WHERE`, `ORDER BY`) | Fait |
-| 4 | Recherches avancées (bonus) | À faire |
+| 4 | Recherches avancées (bonus) | Fait |
 | 5 | Modifier et supprimer (`UPDATE`, `DELETE`) | À faire |
 | 6 | Relier Flask à la base (`GET /api/jeux`) | À faire |
 | 7 | Ajouter un jeu depuis le site | À faire |
@@ -106,6 +107,19 @@ Chaque requête a sa route dans `app.py`, et la page d'accueil donne un lien ver
 | 8. Les trois jeux les mieux notés | `SELECT * FROM jeux ORDER BY note_perso DESC LIMIT 3` | `/jeux/top-3` |
 
 `WHERE` filtre les lignes, `ORDER BY ... DESC` trie de la plus grande à la plus petite valeur (`ASC` pour l'inverse), et `LIMIT 3` ne garde que les trois premières.
+
+## Exercice 4 (bonus) · Recherches avancées
+
+Même principe que l'exercice 3 : une route par requête, avec un lien sur la page d'accueil. Ces requêtes combinent plusieurs conditions.
+
+| Demande | Requête SQL | Route |
+|:--|:--|:--|
+| 1. Les RPG sortis après 2015 | `SELECT * FROM jeux WHERE genre = 'RPG' AND annee > 2015` | `/jeux/rpg-apres-2015` |
+| 2. Notés au moins 8 et terminés | `SELECT * FROM jeux WHERE note_perso >= 80 AND statut = 'Fini'` | `/jeux/bien-notes-finis` |
+| 3. Sortis entre 2010 et 2020 | `SELECT * FROM jeux WHERE annee BETWEEN 2010 AND 2020` | `/jeux/2010-2020` |
+| 4. Du plus récent au plus ancien | `SELECT * FROM jeux ORDER BY annee DESC` | `/jeux/par-annee` |
+
+`AND` impose que les deux conditions soient vraies en même temps, et `BETWEEN 2010 AND 2020` inclut les deux bornes. Les notes de ma base sont sur 100 : « au moins 8 » sur 10 devient donc `note_perso >= 80`, et le statut « Terminé » s'appelle `'Fini'` dans ma table.
 
 ## Organisation du code
 

@@ -112,4 +112,20 @@ def classement():
 def top_3():
     return str(lire("SELECT * FROM jeux ORDER BY note_perso DESC LIMIT 3"))
 
+@monSite.route("/jeux/rpg-apres-2015")
+def rpg_apres_2015():
+    return str(lire("SELECT * FROM jeux WHERE genre = 'RPG' AND annee > 2015"))
+
+@monSite.route("/jeux/bien-notes-finis")
+def bien_notes_finis():
+    return str(lire("SELECT * FROM jeux WHERE note_perso >= 80 AND statut = 'Fini'"))
+
+@monSite.route("/jeux/2010-2020")
+def entre_2010_2020():
+    return str(lire("SELECT * FROM jeux WHERE annee BETWEEN 2010 AND 2020"))
+
+@monSite.route("/jeux/par-annee")
+def par_annee():
+    return str(lire("SELECT * FROM jeux ORDER BY annee DESC"))
+
 monSite.run(debug=True)
