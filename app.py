@@ -44,6 +44,30 @@ def creer_tables():
 
 creer_tables()
 
+def ajouter_donnees():
+    db = get_db()
+    cursor = db.cursor()
+
+    cursor.execute("""
+            INSERT OR IGNORE INTO utilisateurs (id, pseudo)
+            VALUES (1, 'Titan_gp1')
+        """)
+
+    cursor.execute("""
+            INSERT OR IGNORE INTO jeux (id, titre, annee, genre, plateforme, developpeur, note_perso, statut, utilisateur_id)
+            VALUES
+                (1, 'Elden Ring', 2022, 'RPG', 'PC', 'FromSoftware', 96, 'Fini', 1),
+                (2, 'Minecraft', 2011, 'Sandbox', 'PC', 'Mojang', 85, 'En cours', 1),
+                (3, 'Hollow Knight', 2017, 'Metroidvania', 'Switch', 'Team Cherry', 94, 'Fini', 1),
+                (4, 'Baldur''s Gate 3', 2023, 'RPG', 'PC', 'Larian Studios', 90, 'En cours', 1),
+                (5, 'Portal 2', 2011, 'Réflexion', 'PC', 'Valve', 100, 'Fini', 1)
+        """)
+
+    db.commit()
+    db.close()
+
+ajouter_donnees()
+
 @monSite.route("/")
 def index():
     return render_template("index.html")
