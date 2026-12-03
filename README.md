@@ -8,7 +8,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 <p>
 <img src="https://img.shields.io/badge/Python-Flask-1f2937?style=flat-square&logo=flask&logoColor=white" alt="Python et Flask">
 <img src="https://img.shields.io/badge/base_de_données-SQLite-1f2937?style=flat-square&logo=sqlite&logoColor=white" alt="SQLite">
-<img src="https://img.shields.io/badge/exercices-1_à_5_sur_11-2f6b47?style=flat-square" alt="Exercices 1 à 5 sur 11">
+<img src="https://img.shields.io/badge/exercices-1_à_6_sur_11-2f6b47?style=flat-square" alt="Exercices 1 à 6 sur 11">
 </p>
 
 <sub>Réalisé par <b>Titan_gp1</b></sub>
@@ -24,6 +24,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 - [Exercice 2 · Ajouter des données](#exercice-2--ajouter-des-données)
 - [Exercices 3 et 4 · Lire, rechercher et trier](#exercices-3-et-4--lire-rechercher-et-trier)
 - [Exercice 5 · Modifier et supprimer](#exercice-5--modifier-et-supprimer)
+- [Exercice 6 · Relier Flask à la base](#exercice-6--relier-flask-à-la-base)
 - [Organisation du code](#organisation-du-code)
 
 ## En bref
@@ -41,7 +42,7 @@ Une application web en Python (Flask) qui enregistre une bibliothèque de jeux v
 | 3 | Lire, rechercher et trier (`SELECT`, `WHERE`, `ORDER BY`) | Fait |
 | 4 | Recherches avancées (bonus) | Fait |
 | 5 | Modifier et supprimer (`UPDATE`, `DELETE`) | Fait |
-| 6 | Relier Flask à la base (`GET /api/jeux`) | À faire |
+| 6 | Relier Flask à la base (`GET /api/jeux`) | Fait |
 | 7 | Ajouter un jeu depuis le site | À faire |
 | 8 | Modifier et supprimer depuis le site | À faire |
 | 9 | Rechercher, filtrer et relier les données | À faire |
@@ -102,6 +103,12 @@ DELETE FROM jeux WHERE id = 2;                  -- Minecraft est supprimé
 
 Le `WHERE` est indispensable : sans lui, `UPDATE` modifierait tous les jeux et `DELETE` viderait toute la table.
 
+## Exercice 6 · Relier Flask à la base
+
+1. **La route `GET /api/jeux`** (dans `app.py`) lit les jeux dans la base, les range dans une liste (titre, année, genre, note) et la renvoie au format **JSON** avec `jsonify`.
+2. **`static/script.js`** récupère ce JSON avec `fetch("/api/jeux")`.
+3. Pour chaque jeu, il crée une **carte** et l'ajoute dans la page : les cartes ne sont plus écrites en dur dans le HTML, elles viennent de la base.
+
 ## Organisation du code
 
 ```text
@@ -112,6 +119,7 @@ gameshelf/
 ├── templates/
 │   └── index.html   page d'accueil avec les liens
 ├── static/
-│   └── style.css    apparence de la page
+│   ├── style.css    apparence de la page
+│   └── script.js    récupère /api/jeux avec fetch() et crée les cartes
 └── instance/        base gameshelf.sqlite (créée au lancement, non versionnée)
 ```

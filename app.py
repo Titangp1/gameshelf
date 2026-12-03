@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, jsonify
 import sqlite3
 import os
 from config import Config
@@ -147,5 +147,20 @@ def entre_2010_2020():
 @monSite.route("/jeux/par-annee")
 def par_annee():
     return str(lire("SELECT * FROM jeux ORDER BY annee DESC"))
+
+@monSite.route("/api/jeux")
+def api_jeux():
+    datas = lire("SELECT titre, annee, genre, note_perso FROM jeux")
+
+    jeux = []
+    for ligne in datas:
+        jeux.append({
+            "titre": ligne[0],
+            "annee": ligne[1],
+            "genre": ligne[2],
+            "note": ligne[3]
+        })
+
+    return jsonify(jeux)
 
 monSite.run(debug=True)
