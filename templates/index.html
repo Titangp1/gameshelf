@@ -2,7 +2,6 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>GameShelf</title>
     <link rel="stylesheet" href="static/style.css">
 </head>
@@ -14,37 +13,28 @@
 
     <main>
         <section class="panneau">
-            <h2>Lire, rechercher et trier <small>exercice 3</small></h2>
-            <div class="boutons">
-                <button data-route="/api/jeux">Tous les jeux</button>
-                <button data-route="/api/jeux/titres">Uniquement les titres</button>
-                <button data-route="/api/jeux/titres-annees">Titres et années</button>
-                <button data-route="/api/jeux/apres-2020">Sortis après 2020</button>
-                <button data-route="/api/jeux/rpg">Les RPG</button>
-                <button data-route="/api/jeux/note-90">Notés 90 ou plus</button>
-                <button data-route="/api/jeux/classement">Du mieux au moins bien noté</button>
-                <button data-route="/api/jeux/top-3">Top 3</button>
+            <h2>Exercice 3 : lire, rechercher et trier</h2>
+            <div class="liens">
+                <a href="/jeux">Tous les jeux</a>
+                <a href="/jeux/titres">Uniquement les titres</a>
+                <a href="/jeux/titres-annees">Titres et années</a>
+                <a href="/jeux/apres-2020">Sortis après 2020</a>
+                <a href="/jeux/rpg">Les RPG</a>
+                <a href="/jeux/note-90">Notés 90 ou plus</a>
+                <a href="/jeux/classement">Du mieux au moins bien noté</a>
+                <a href="/jeux/top-3">Top 3</a>
             </div>
         </section>
 
         <section class="panneau">
-            <h2>Recherches avancées <small>exercice 4</small></h2>
-            <div class="boutons">
-                <button data-route="/api/jeux/rpg-apres-2015">RPG sortis après 2015</button>
-                <button data-route="/api/jeux/bien-notes-finis">Notés 80 ou plus et finis</button>
-                <button data-route="/api/jeux/2010-2020">Sortis entre 2010 et 2020</button>
-                <button data-route="/api/jeux/par-annee">Du plus récent au plus ancien</button>
+            <h2>Exercice 4 : recherches avancées</h2>
+            <div class="liens">
+                <a href="/jeux/rpg-apres-2015">RPG sortis après 2015</a>
+                <a href="/jeux/bien-notes-finis">Notés 80 ou plus et finis</a>
+                <a href="/jeux/2010-2020">Sortis entre 2010 et 2020</a>
+                <a href="/jeux/par-annee">Du plus récent au plus ancien</a>
             </div>
         </section>
-
-        <section>
-            <h2 id="titre-resultats">Ma bibliothèque</h2>
-            <div id="resultats" class="grille"></div>
-        </section>
     </main>
-
-    <footer>GameShelf · Titan_gp1 · Guardia GCS1</footer>
-
-    <script src="static/script.js"></script>
 </body>
 </html>

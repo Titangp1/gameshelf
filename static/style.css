@@ -1,23 +1,18 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-}
-
 body {
-    font-family: "Segoe UI", system-ui, sans-serif;
-    background: radial-gradient(circle at 20% 0%, #2a1650 0%, #0d0b1a 55%);
+    font-family: "Segoe UI", sans-serif;
+    background: #0d0b1a;
     color: #ece9f7;
-    min-height: 100vh;
+    margin: 0;
 }
 
 header {
     text-align: center;
-    padding: 56px 20px 32px;
+    padding: 50px 20px 30px;
 }
 
 header h1 {
-    font-size: 56px;
-    letter-spacing: -1px;
+    font-size: 52px;
+    margin: 0;
 }
 
 header h1 span {
@@ -26,117 +21,36 @@ header h1 span {
 
 header p {
     color: #a7a1c4;
-    margin-top: 6px;
-    font-size: 18px;
 }
 
 main {
-    max-width: 1100px;
+    max-width: 900px;
     margin: 0 auto;
     padding: 0 20px 40px;
-    display: grid;
-    gap: 22px;
+}
+
+.panneau {
+    background: #1b1630;
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 20px;
 }
 
 h2 {
     font-size: 20px;
-    margin-bottom: 14px;
+    margin-top: 0;
 }
 
-h2 small {
-    font-size: 12px;
-    font-weight: 600;
-    color: #a78bfa;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-left: 8px;
-}
-
-.panneau {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 18px;
-    padding: 22px;
-}
-
-.boutons {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-button {
-    background: rgba(167, 139, 250, 0.12);
+.liens a {
+    display: inline-block;
+    margin: 5px;
+    padding: 10px 16px;
+    border-radius: 20px;
+    background: #2c2350;
     color: #ece9f7;
-    border: 1px solid rgba(167, 139, 250, 0.35);
-    border-radius: 999px;
-    padding: 10px 18px;
-    font: inherit;
-    font-size: 14px;
-    cursor: pointer;
-    transition: background 0.2s, transform 0.2s;
+    text-decoration: none;
 }
 
-button:hover {
-    background: rgba(167, 139, 250, 0.3);
-    transform: translateY(-2px);
-}
-
-button.actif {
+.liens a:hover {
     background: #7c3aed;
-    border-color: #7c3aed;
-}
-
-.grille {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 16px;
-}
-
-.carte {
-    background: linear-gradient(160deg, #241c40, #17132b);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 16px;
-    padding: 18px;
-    display: grid;
-    gap: 10px;
-    align-content: start;
-}
-
-.carte h3 {
-    font-size: 18px;
-}
-
-.infos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-}
-
-.infos span {
-    background: rgba(255, 255, 255, 0.07);
-    border-radius: 8px;
-    padding: 4px 9px;
-    font-size: 13px;
-    color: #c9c3e6;
-}
-
-.note {
-    justify-self: start;
-    background: #f59e0b;
-    color: #1a1300;
-    font-weight: 800;
-    border-radius: 10px;
-    padding: 4px 10px;
-}
-
-.vide {
-    color: #a7a1c4;
-}
-
-footer {
-    text-align: center;
-    color: #6f6990;
-    font-size: 13px;
-    padding: 30px;
 }
