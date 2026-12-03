@@ -1,4 +1,4 @@
-from flask import Flask, render_template, jsonify
+from flask import Flask, render_template, jsonify, request
 import sqlite3
 import os
 from config import Config
@@ -162,5 +162,20 @@ def api_jeux():
         })
 
     return jsonify(jeux)
+
+@monSite.route("/api/jeux", methods=["POST"])
+def ajouter_jeu():
+    jeu = request.get_json()
+
+    db = get_db()
+    cursor = db.cursor()
+    cursor.execute("""
+            INSERT INTO jeux (titre, annee, genre, note_perso, utilisateur_id)
+            VALUES (?, ?, ?, ?, 1)
+        """, (jeu["titre"], jeu["annee"], jeu["genre"], jeu["note"]))
+    db.commit()
+    db.close()
+
+    return jsonify({"message": "Jeu ajouté"})
 
 monSite.run(debug=True)
